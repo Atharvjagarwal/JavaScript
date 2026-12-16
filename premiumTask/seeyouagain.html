@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>See You Again — ASCII Animation</title>
+  <style>
+    :root {
+      --bg: #120c08;
+      --frame-bg: #18100b;
+      --border: #3a2618;
+      --accent: #f6c945;
+      --text: #e8d5b7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Courier New", Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: relative;
+      background: var(--frame-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow:
+        0 0 50px rgba(246, 201, 69, 0.08),
+        inset 0 0 40px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* Subtle CRT scanline overlay */
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 3px
+      );
+      pointer-events: none;
+    }
+
+    #ascii {
+      font-size: clamp(7px, 1.35vw, 13px);
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      white-space: pre;
+      user-select: none;
+      text-shadow: 0 0 6px rgba(246, 201, 69, 0.22);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    button,
+    label.file-btn {
+      background: #23170f;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.1s;
+    }
+
+    button:hover,
+    label.file-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button:active,
+    label.file-btn:active {
+      transform: scale(0.97);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .bpm-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b89f82;
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      width: 90px;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <pre id="ascii"></pre>
+  </div>
+
+  <div class="controls">
+    <button id="toggleBtn">Pause</button>
+    <button id="themeBtn">Theme: Flower Boy</button>
+    <label class="file-btn">
+      Load Audio (Optional)
+      <input type="file" id="audioInput" accept="audio/*" />
+    </label>
+    <div class="bpm-wrap">
+      <span>BPM: <strong id="bpmVal">79</strong></span>
+      <input type="range" id="bpmSlider" min="50" max="130" value="79" />
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
