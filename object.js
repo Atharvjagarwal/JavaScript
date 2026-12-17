@@ -189,6 +189,10 @@ console.log("Is actor frozen?", Object.isFrozen(actor));
 
    Syntax:
    Object.assign(targetObject, sourceObject)
+
+   Properties in the source object overwrite properties with the
+   same key in the target object. The original target object is
+   modified and returned.
    ========================================================== */
 
 let actor2 = {
@@ -197,9 +201,62 @@ let actor2 = {
     age : 76,
     language : "Tamil"
 }
+let actor3 = {
+    Name : "Raj",
+    walk : 3,
+    Id : 4
+}
 
+// Copy actor3 properties into actor2.
+// Because actor3 and actor2 both have "Name", Raj replaces Rajani.
+Object.assign(actor2, actor3)
+console.log("Actor2 after copying actor3:", actor2);
+
+// Object.assign() can also copy properties from an object literal.
 Object.assign(actor2, {
     daughter : "Soundarya",
     daughter2 : "Aishwarya"
 })
 console.log("Actor2 after Object.assign():", actor2);
+
+
+/* ==========================================================
+   9. call()
+
+   call() invokes a function with a specified value for this.
+   It can borrow a method from one object and use it with another
+   object that has the required properties.
+
+   Syntax:
+   functionName.call(thisValue, argument1, argument2, ...)
+   ========================================================== */
+
+let person2 = {
+    Name : "Sagar",
+    age : 24,
+    dept : "AU",
+    printData : function(){
+        console.log(`Hi my name is ${this.Name}`)
+    }
+}
+
+let person3 = {
+    Name : "Prateek",
+    age : 22,
+    dept : "EC"
+}
+
+let person4 = {
+    Name : "Pranav",
+    age : 21,
+    dept : "AIML"
+}
+
+person2.printData();
+
+// Borrow person2.printData() and set this to person3.
+// printData() can access person3.Name because this is person3.
+person2.printData.call(person3);
+
+// Reuse the same method with person4 as this.
+person2.printData.call(person4);
