@@ -233,6 +233,7 @@ console.log("Actor2 after Object.assign():", actor2);
 
 let person2 = {
     Name : "Sagar",
+    salary : 40000,
     age : 24,
     dept : "AU",
     printData : function(){
@@ -242,12 +243,14 @@ let person2 = {
 
 let person3 = {
     Name : "Prateek",
+    salary : 35000,
     age : 22,
     dept : "EC"
 }
 
 let person4 = {
     Name : "Pranav",
+    salary : 30000,
     age : 21,
     dept : "AIML"
 }
@@ -260,3 +263,12 @@ person2.printData.call(person3);
 
 // Reuse the same method with person4 as this.
 person2.printData.call(person4);
+
+function calcBonus (perc, inc ){
+    let b = this.salary * perc/100 + inc
+    console.log(b)
+}
+
+calcBonus.apply(person2, [20, 10000])
+calcBonus.apply(person3, [25, 10000])
+calcBonus.apply(person4, [30, 10000])
