@@ -64,3 +64,4 @@ ul.appendChild(li1)
 let li2 = document.createElement("li")
 li2.innerHTML = "Upper Lake"
 ul.appendChild(li2)
+
