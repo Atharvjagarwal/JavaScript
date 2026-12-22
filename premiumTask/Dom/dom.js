@@ -33,35 +33,41 @@ zx.innerHTML = "<h1>Panigale</h1>";
 // textContent also replaces content, but it is treated as plain text:
 // zx.textContent = "<h1>R15</h1>";
 
-let h1 = document.createElement("h1")
-console.log(h1)
-h1.innerHTML = "chocolate"
+// createElement() creates a new element in memory, but it is not visible
+// until appendChild() adds it to the document body.
+let h1 = document.createElement("h1");
+console.log(h1);
+h1.innerHTML = "chocolate";
 
-document.body.appendChild(h1)
+document.body.appendChild(h1);
 
-document.getElementById("ice").innerHTML= "Ice Candy"
+// Finds the element with id="ice" and replaces its content.
+document.getElementById("ice").innerHTML = "Ice Candy";
 
-let image = document.createElement("img")
-console.log(image)
+// Creates an image element and sets its source URL.
+let image = document.createElement("img");
+console.log(image);
 
-image.src = "https://www.thespruceeats.com/thmb/FhHcgQni8lgV0griUeDJMTAszxI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/chocolate_hero1-d62e5444a8734f8d8fe91f5631d51ca5.jpg"
+image.src = "https://www.thespruceeats.com/thmb/FhHcgQni8lgV0griUeDJMTAszxI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/chocolate_hero1-d62e5444a8734f8d8fe91f5631d51ca5.jpg";
 
-document.body.appendChild(image)
+// Adds the image to the page and changes its displayed height.
+document.body.appendChild(image);
+image.style.height = "200px";
 
-image.style.height = '200px'
+// Creates an unordered list and adds it to the document body.
+let ul = document.createElement("ul");
+document.body.appendChild(ul);
 
-let ul = document.createElement("ul")
-document.body.appendChild(ul)
+// Creates list items, sets their text, and appends them to the list.
+let li = document.createElement("li");
+li.innerHTML = "Lonavala";
+ul.appendChild(li);
 
-let li = document.createElement("li")
-li.innerHTML = "Lonavala"
-ul.appendChild(li)
+let li1 = document.createElement("li");
+li1.innerHTML = "Ramdara";
+ul.appendChild(li1);
 
-let li1 = document.createElement("li")
-li1.innerHTML = "Ramdara"
-ul.appendChild(li1)
-
-let li2 = document.createElement("li")
-li2.innerHTML = "Upper Lake"
-ul.appendChild(li2)
+let li2 = document.createElement("li");
+li2.innerHTML = "Upper Lake";
+ul.appendChild(li2);
 
