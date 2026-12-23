@@ -16,14 +16,14 @@
 // createElement() creates a new HTML element, but it is not added to
 // the page until it is appended to an existing element.
 let h1 = document.createElement("h1");
-h1.style.display = "block";
+// h1.style.display = "block";
 
 // addEventListener() listens for a click on the button with id "btn".
 // appendChild() adds h1 inside document.body.
 // innerHTML sets the HTML content and text inside h1.
 document.getElementById("btn").addEventListener("click", () => {
     document.body.appendChild(h1);
-    h1.innerHTML = "<br> Ranveer Singh";
+    h1.innerHTML = "Ranveer Singh";
 });
 
 // querySelector() selects the first element that matches a CSS selector.
