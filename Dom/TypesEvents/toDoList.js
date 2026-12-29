@@ -6,17 +6,24 @@ let hobbies = []
 let ID = 0
 
 add.addEventListener("click", (e)=>{
-    // e.preventDefault
+    e.preventDefault()
     if(task.value !== ""){
+        const taskText = task.value
         let li = document.createElement("li")
         list.appendChild(li)
         li.setAttribute("id", `${++ID}`)
-        li.innerHTML = ` ${task.value} <button class="dltBtn" >Delete</button>`
+        li.innerHTML = ` ${taskText} <button class="dltBtn" >Delete</button>`
         li.style.marginTop = "15px"
-        hobbies.push(task.value)
+        hobbies.push(taskText)
         console.log(hobbies)
-        document.querySelector(".dltBtn").addEventListener("click", ()=>{
-            document.querySelector(`#${ID}`).remove
+
+        li.querySelector(".dltBtn").addEventListener("click", ()=>{
+            const index = hobbies.indexOf(taskText)
+            if(index !== -1){
+                hobbies.splice(index, 1)
+            }
+            li.remove()
+            console.log(hobbies)
         })
 
 
